@@ -40,4 +40,11 @@ Currently, the system boots from either the RAM or HC11 internal EEPROM, dependi
 
 The CPU vectors in high RAM may be copied into a vector table in RAM so that they can be redirected. Unlike most other systems, you can also modify the vectors in place (taking due caution).
 
+### Memory
 Memory banking is simple. The upper 4 bits of the memory latch select one of sixteen 32kb blocs from the 512kb main memory, that will appear in the upper 32k of CPU memory. Similarly, the lower 4 bits of the memory latch select an independent 32k bank from main memory, which appears in the lower 32k of CPU memory.
+### Boot Mechanism
+The Mini11-M8E does not have any ROM in its memory map. So there are two ways to boot from a power down state.
+* initiate HC11 special boot mode. Normally intended for debug access, this mode can also load and execute code resident in the EEPROM located at $B600 in the HC11. It is only 512 bytes, so the code there must load and run code from another source. Normally, the source would be a boot disk. So the boot disk also has boot code that will load the actual system core software.
+* Code can be loaded directly into RAM, using Jbug, Mbug, or any other debug software for the HC11. This also uses special boot mode, but the debug software performs this transparently. Then, with J2 set to "RAM", the system will boot directly from the vectors stored in high RAM.
+### SPI
+The HC11 SPI port is multiplexed to two devices on the board, a PCF2123 RTC, or a connector on which an SD memory card adapter can be placed.
