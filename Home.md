@@ -34,7 +34,7 @@ The main memory is made non-volatile using a DS1210 NVRAM controller IC. There i
     FF80 I/O vector table
     FFD6-FFFF CPU vectors
 
-Operation
+## Operation
 
 Currently, the system boots from either the RAM or HC11 internal EEPROM, depending on the placement of jumper J2.
 
