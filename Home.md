@@ -48,3 +48,5 @@ The Mini11-M8E does not have any ROM in its memory map. So there are two ways to
 * Code can be loaded directly into RAM, using Jbug, Mbug, or any other debug software for the HC11. This also uses special boot mode, but the debug software performs this transparently. Then, with J2 set to "RAM", the system will boot directly from the vectors stored in high RAM.
 ### SPI
 The HC11 SPI port is multiplexed to two devices on the board, a PCF2123 RTC, or a connector on which an SD memory card adapter can be placed. The device in use is selected in software by setting PA6.
+## Debug Port
+The serial port connector is pinned and dimensioned to accept a common USB-serial adapter module based on the CH340E chip. This device can not achieve the arbitrary bit rates that are necessary for the HC11 debug mode to work. It is designed to be soldered to the board, so an alternate connector has been provided to plug in a compatible adapter, the FTDI FT232RL. Jumper J4 selects one of debug port, or on board USB adapter. Do not connect a USB cable to both ports at the same time, regardless of the jumper setting.
