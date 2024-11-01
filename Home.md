@@ -1,4 +1,4 @@
-# Mini11-M8
+# Mini11-M8E
 
 ## MC68HC11A1 MCU based SBC
 
