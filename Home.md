@@ -51,7 +51,7 @@ The HC11 SPI port is multiplexed to two devices on the board, a PCF2123 RTC, or 
 ## Debug Port
 The serial port connector is pinned and dimensioned to accept a common USB-serial adapter module based on the CH340E chip. This device can not achieve the arbitrary bit rates that are necessary for the HC11 debug mode to work. It is designed to be soldered to the board, so an alternate connector has been provided to plug in a compatible adapter, the FTDI FT232RL. Jumper J4 selects one of debug port, or on board USB adapter. Do not connect a USB cable to both ports at the same time, regardless of the jumper setting.
 ## Source Selection Circuit
-The serial loop back that starts an HC11 EEPROM boot, must be restored to a normal serial pass through after start up. Also, the SD interface and the RTC IC both share an MCU SPI port. So, it is required to switch two digital signals. This is done with a 74HCT153. The operation of the circuit is controlled by a jumper:
+The serial loop back that starts an HC11 EEPROM boot, must be restored to a normal serial pass through after start up. Also, the SD interface and the RTC IC both share an MCU SPI port. So, it is required to switch two digital signals. This is done with a 74HCT153. The operation of the circuit is controlled by two GPIO signals and a jumper:
 ### J2
 When set to "RAM", J2 passes serial input to the MCU. in the alternate position "EPR", it forces an EEPROM boot by echoing the <break> character that the MCU sends at boot time. In the EPR position, the serial source can be restored to normal (external) by writing a "1" to GPIO PA5.
 
