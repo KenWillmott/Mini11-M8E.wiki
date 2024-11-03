@@ -69,3 +69,5 @@ The 40 pin external bus interface is mapped by this board, as a set of standard 
 * NMI is routed to XIRQ on the M8 bus
 * DIS common to all M8, in a memory cycle, commands the bus controller (CPU) to disable internal memory to allow external memory mapped devices to be enabled instead.
 * BSEL0 common to all M8 controllers, addresses a segment of memory mapped I/O devices.
+
+The DMA and timing signals of the M8 bus are not connected, because they aren't supported by the HC11. Those are BREQ, BA, HALT, and MR.
