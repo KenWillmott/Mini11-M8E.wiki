@@ -76,6 +76,7 @@ The 40 pin external bus interface is mapped by this board, as a set of standard 
 The DMA and timing signals of the M8 bus are not connected, because they aren't supported by the HC11. Those are BREQ, BA, HALT, and MR.
 ## Firmware
 The KBUG monitor can be installed in RAM using MBUG or JBUG monitor software that uses the HC11 Special Boot Mode to access the memory or CPU. The current version is temporary, and only boots from RAM. It will be upgraded so that it will be loaded from a boot disk device, by a loader that boots from HC11 EEPROM.
-### installation
+### Installation
 To install the monitor, follow the JBUG or MBUG instructions to connect to the board. On this PCB, that means the MODA and MODB jumpers are installed and J4 set opposite to NORM. Once connected, install the monitor by uploading the S19 file. There is a catch. When the board boots, the upper 32k actually points to block 0 in the RAM because of the paging system. So now you have to install the monitor again so that it exists in both block 0 and 1. Using JBUG or MBUG, write $10 to the paging latch at $f800. Now upload the S19 file again. Failure to do this will prevent the system from booting.
-This means that you can not use the RAM space just below $8000 where this mirror of the firmware exists. It is a limitation, but it doesn't exist when the EEPROM boot is performed.
+
+This means that you can not use the RAM space just below $8000 where this mirror of the firmware exists. It is a limitation, but it doesn't exist when the EEPROM boot is performed. Additionally, note that in the case of an EEPROM boot, you must either host your entire code in EEPROM, or load it from disk or somewhere else (serial?). Booting from RAM allows the system to host up to the full 50k or so, of code, without any need for disk. A problem with a RAM boot is that the boot vectors and code are not write protected, so a system crash is fatal and requires a reload using the debug port.
