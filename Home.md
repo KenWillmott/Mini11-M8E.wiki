@@ -61,7 +61,7 @@ The serial source is further chosen between the debug port, which is a FTDI, and
 ### J8
 Set to "norm" for user serial port, alternate position to use debug port.
 ## M8 External Interface
-The 40 pin external bus interface is mapped by this board, as a set of standard and a set of equivalent signals. The interfaces form a matrix, which assigns individualistic signals from each different processor. The highest and most complete bus model is the 6809, the bus is basically designed around it. But many signals can be omitted or repurposed, So in this case, the HC11 can not use the signals for the exact same purpose, it has some differences:
+The 40 pin external bus interface is mapped by this board, as a set of standard and a set of equivalent signals. The interfaces form a matrix, which assigns individualistic signals from each different processor, to a single bus protocol. The highest and most complete bus model is the 6809, the bus is basically designed around it. But many signals can be omitted or repurposed, So in this case, the HC11 can not use the signals for the exact same purpose, it has some differences:
 * Addresses and Data 16/8
 * AS is used as a substitute for Q. Not quite the same timing but similar. So connected to Q on the M8 bus.
 * E and R/W*
