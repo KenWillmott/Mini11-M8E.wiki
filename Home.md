@@ -11,6 +11,8 @@ The processor itself has a lot of built in features that make a self contained c
 
 The main memory is made non-volatile using a DS1210 NVRAM controller IC. There is provision for either an on board or external battery, and also an auxiliary battery for additional protection or to allow hot swapping batteries.
 
+A useful feature for many users, is that it requires no ROM/EPROM/EEPROM's or their associated programming devices. The MBUG or JBUG PC resident debug applications can access the HC11 directly via a serial port, and install the necessary boot and monitor software, or any other software.
+
 ## Memory Map
 ### Hardware
 
