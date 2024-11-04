@@ -91,5 +91,13 @@ The firmware really has two functions that are combined in one program now. In f
 * read and patch memory locations
 * load code from serial
 * execute user programs
+### Boot/Kernel
+The firmware takes control when power is applied or when the system is reset by hardware. When the machine starts, the boot code performs the following steps:
+1. Relocate the MCU registers and internal memory to $F000
+2. Initialize the MCU hardware timer
+3. Enable the PA7 LED
+4. Set page 0 (low 32k memory) to extended memory bank 1.
+5. Initialize the UART
+6. Set up the indirect vector jump table
 ### Monitor Usage
 The KBUG monitor is very similar to MIKBUG in operation, it is derived from it. Documentation is a to-do but if you type "L" at the prompt, it will begin accepting S19 records to load a user program. "X" will begin execution at location zero. The CPU is not fast enough to keep up with a 115200 baud stream during loading, so your terminal software must be configured with 1ms delays with each byte that is sent during an S19 upload.
