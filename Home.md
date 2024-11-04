@@ -81,5 +81,15 @@ The KBUG monitor can be installed in RAM using MBUG or JBUG monitor software tha
 To install the monitor, follow the JBUG or MBUG instructions to connect to the board. On this PCB, that means the MODA and MODB jumpers are installed and J4 set opposite to NORM. Once connected, install the monitor by uploading the S19 file. Note the following detail. When the board boots, the upper 32k actually points to block 0 in the RAM because of the paging system. So the boot process sets page 0 ($0000-$7FFF) to block 1 of the extended RAM. This enables contiguous main memory while not disturbing the monitor and vectors in high memory.
 
 Additionally, note that in the case of an EEPROM boot, you must either host your entire code in EEPROM, or load it from disk or somewhere else (serial?). Booting from RAM allows the system to host up to the full 50k or so, of code, without any need for disk. A problem with a RAM boot is that the boot vectors and code are not write protected, so a system crash is fatal and requires a reload using the debug port.
-### Usage
+### Operations
+The firmware really has two functions that are combined in one program now. In future these will be split.
+1. boot and system service (i.e. "kernel")
+* boot and interrupt handling
+* serial input/output
+* mass storage access
+2. KBUG monitor
+* read and patch memory locations
+* load code from serial
+* execute user programs
+### Monitor Usage
 The KBUG monitor is very similar to MIKBUG in operation, it is derived from it. Documentation is a to-do but if you type "L" at the prompt, it will begin accepting S19 records to load a user program. "X" will begin execution at location zero. The CPU is not fast enough to keep up with a 115200 baud stream during loading, so your terminal software must be configured with 1ms delays with each byte that is sent during an S19 upload.
