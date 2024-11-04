@@ -7,7 +7,7 @@ Overview
 
 This is a 10cm * 10cm PCB with an MC68HC11A1 processor. It uses SMD PCB construction and MSI glue logic in the 74HC line. It does not have any programmable logic device other than the EEPROM built into the HC11. To interface with additional peripherals, the board follows M8 sytem outline and mounting hole dimensions, and is equipped with a full bus interface that will connect with the M8 series of peripheral expansion PCB's available on this repository.
 
-The processor itself has a lot of built in features that make a self contained computer easier to make. The serial connection can connect to a host computer or some other device. The processor can support a TF memory card directly with software driving the built in SPI. That gives it a disk. To complement that there is 512kb of non volatile memory, battery backed up. Any 32k bank of this memory can be assigned to either the upper or lower 32k of the CPU memory map, by writing to the memory paging control latch. This essentially makes all the memory selectively available to the CPU.
+The processor itself has a lot of built in features that make a self contained computer easier to make. The serial connection can connect to a host computer or some other device. The processor can support a TF memory card directly with software driving the built in SPI. That gives it a disk. To complement that there is 512kb of non volatile memory, battery backed up. Any 32k bank of this memory can be assigned to either the upper or lower 32k of the CPU memory map, by writing to the memory paging control latch. This essentially makes all the 512k memory selectively available to the CPU.
 
 The main memory is made non-volatile using a DS1210 NVRAM controller IC. There is provision for either an on board or external battery, and also an auxiliary battery for additional protection or to allow hot swapping batteries.
 
@@ -40,7 +40,7 @@ A useful feature for many users, is that it requires no ROM/EPROM/EEPROM's or th
 
 Currently, the system boots from either the RAM or HC11 internal EEPROM, depending on the placement of jumper J2.
 
-The CPU vectors in high RAM may be copied into a vector table in RAM so that they can be redirected. Unlike most other systems, you can also modify the vectors in place (taking due caution).
+The CPU vectors in high RAM may be copied into a vector table in RAM so that they can be redirected. Unlike most other systems, you can also modify the actual CPU vectors in place (taking due caution).
 
 ### Memory
 Memory banking is simple. The upper 4 bits of the memory latch select one of sixteen 32kb blocs from the 512kb main memory, that will appear in the upper 32k of CPU memory. Similarly, the lower 4 bits of the memory latch select an independent 32k bank from main memory, which appears in the lower 32k of CPU memory.
