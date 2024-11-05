@@ -100,4 +100,16 @@ The firmware takes control when power is applied or when the system is reset by 
 5. Initialize the UART
 6. Set up the indirect vector jump table
 ### Monitor Usage
-The KBUG monitor is very similar to MIKBUG in operation, it is derived from it. Documentation is a to-do but if you type "L" at the prompt, it will begin accepting S19 records to load a user program. "X" will begin execution at location zero. The CPU is not fast enough to keep up with a 115200 baud stream during loading, so your terminal software must be configured with 1ms delays with each byte that is sent during an S19 upload.
+The KBUG monitor is very similar to MIKBUG in operation, it is derived from it. It resides in high memory, just below the CPU response vectors. After boot, it runs a memory test and displays the result. Then, it listens on the serial port and accepts commands from an input prompt. All the commands are a single letter. Due to the extreme simplicity of KBUG which is inherited from MIKBUG, the commands have some not so obvious features. The idea is to provide some way to do almost any utility task, with a minimum of commands and options. However this also makes the code very compact.
+### Monitor Commands
+"M" - modify. After "M", enter a four digit hex address. The contents of that address will be displayed instantly in hex. If you press <return>, control goes back to the monitor. Else, you can enter a new value in hex and it will be written to that address.
+
+"W" - write. This is like "M" but is write only, it never performs a read of the memory specified. It is used to write values to write only memory locations like I/O latches that can be disturbed by reading them.
+
+"P" - displays the contents of all CPU registers. Well, not really. Actually, it displays the contents of the stack pointer, along with the contents of a segment of memory that contains values that will be loaded into the CPU when the "G" command is executed. This is a little strange, but it's a clever way that the MIKBUG designers used to efficiently launch test code, with user specified register contents. You can edit those memory locations to fill them with any desired values, especially but not limited to, the program counter. This register variable storage area begins at the stack pointer location and consists of the 11 registers, in the order CC B A Xhi Xlo Yhi Ylo PChi PClo SPhi SPlo. So, if you read the values in SPhi and SPlo, it gives the address of the first cell, assigned to the condition code register CC. You can edit all those values and view them with the "P" command. Initially, the editable bytes that define the register contents begin right at the stack pointer location (the stack grows down from there).
+
+"G" - go. This will begin program execution with the contents of the registers shown with the "P" command.
+
+"X" - execute. This will begin program execution at a fixed location, currently $0000. It is a simpler version of the "G" command provided for convenience while testing.
+
+"L" - load. Begin accepting S19 records to load a user program. Note that the CPU is not fast enough to keep up with a 115200 baud stream during loading, so your terminal software must be configured with 1ms delays with each byte that is sent during an S19 upload.
