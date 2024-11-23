@@ -114,3 +114,7 @@ For example if SH=F0 and SL=B9, then the stack is pointing to $F0B9, and editing
 "X" - execute. This will begin program execution at a fixed location, currently $0000. It is a simpler version of the "G" command provided for convenience while testing.
 
 "L" - load. Begin accepting S19 records to load a user program. Note that the CPU is not fast enough to keep up with a 115200 baud stream during loading, so your terminal software must be configured with 1ms delays with each byte that is sent during an S19 upload.
+
+## Real Time Clock
+The M8E has an on board timekeeping IC, the Philips PCF2123. It is connected to the same circuit that battery backs up the 512k SRAM. So, it runs continuously whether the main board power is on or not. It is a calendar/clock and also can be set to cause periodic interrupts on command. The clock has a hardware output connected to one of the on board LEDs. It is programmable, so it can effectively be one of, lower intensity (PWM'd at high speed), blink at 2 Hz, or off.
+There is a crystal frequency offset correction circuit in the PCF2123. Setting the correct offset will cause the system clock to add or omit 1/60th second timekeeping pulses, so as to compensate for crystal frequency error. Enabling and calibrating this system dramatically improves the clock accuracy since as well, the crystals are designed to vary the least at room temperature. Normally it is possible to keep time to within a few seconds a week this way.
