@@ -120,5 +120,5 @@ The M8E has an on board timekeeping IC, the Philips PCF2123. It is connected to 
 There is a crystal frequency offset correction circuit in the PCF2123. Setting the correct offset will cause the system clock to add or omit 1/60th second timekeeping pulses, so as to compensate for crystal frequency error. Enabling and calibrating this system dramatically improves the clock accuracy since as well, the crystals are designed to vary the least at room temperature. Normally it is possible to keep time to within a few seconds a week this way.
 ### Operation
 The clock has a flag that can detect whether power has been lost. So if the time is then set correctly the flag will be clear and will run until long term correction is needed (or DST adjustments). The offset value that is used to correct for crystal frequency offset will be stored in the upper byte of on chip EEPROM.
-###Interface
+### Interface
 The firmware includes a separate set of core functions, and those will include routines to get and set the time and calendar date, change modes and so on. In future, they will be combined with the other SPI device handlers, notably SD storage. It's important to coordinate these because they share a SPI port.
