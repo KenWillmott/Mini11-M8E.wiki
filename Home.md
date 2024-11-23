@@ -27,12 +27,12 @@ A useful feature for many users, is that it requires no ROM/EPROM/EEPROM's or th
 
 ### Software
 
-(current)
+(not current - work in progress)
 
-    0000-EC00 dual bank general purpose memory
+    0000-EFFF dual bank general purpose memory
     EF80 stack
     EFC4-EFFF CPU vector jump table
-    F800-FB5F Boot code
+    FC00-FFFF Boot code
     FF80 I/O vector table
     FFD6-FFFF CPU vectors
 
