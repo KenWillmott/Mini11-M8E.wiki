@@ -45,10 +45,10 @@ The CPU vectors in high RAM may be copied into a vector table in RAM so that the
 ### Memory
 Memory banking is simple. The upper 4 bits of the memory latch select one of sixteen 32kb blocs from the 512kb main memory, that will appear in the upper 32k of CPU memory. Similarly, the lower 4 bits of the memory latch select an independent 32k bank from main memory, which appears in the lower 32k of CPU memory.
 ### Boot Mechanism
-The Mini11-M8E does not have any ROM in its memory map. So there are two ways to boot from a power down state.
-* initiate HC11 special boot mode. Normally intended for debug access, this mode can also load and execute code resident in the EEPROM located at $B600 in the HC11. It is only 512 bytes, so the code there must load and run code from another source. Normally, the source would be a boot disk. So the boot disk also has boot code that will load the actual system core software. A serial loopback is required for the EEPROM boot mechanism to work, so it is enabled by PA5 during the boot sequence, and then disabled by boot code for normal use of the serial port.
-* Code can be loaded directly into RAM, using Jbug, Mbug, or any other debug software for the HC11. This also uses special boot mode, but the debug software performs this transparently. Then, with J2 set to "RAM", the system will boot directly from the vectors stored in high RAM.
-* once the boot firmware is installed, special boot mode is not needed, the monitor is active and can load S19 records from the serial port.
+The Mini11-M8E does not have any ROM in its memory map. So there are several ways to boot from a power down state.
+* initiate HC11 special boot mode. Normally intended for debug access, this mode can also load and execute code resident in the EEPROM located at $B600 in the HC11. It is only 512 bytes, so the code there may load and run code from another source. Normally, the source would be a boot disk. So the boot disk also has boot code that will load the actual system core software. A serial loopback is required for the EEPROM boot mechanism to work, so it is enabled by PA5 during the boot sequence, and then disabled by boot code for normal use of the serial port.
+* Code can be loaded directly into RAM, using Jbug, Mbug, or any other debug software for the HC11. This also uses special boot mode, but the debug software performs this transparently. Then, with J2 set to "RAM", the system will boot directly from the vectors stored in high RAM. Also, the EEPROM boot firmware checks the state of PE0 at boot time. If PE0=0, boot firmware will run. If PE0=1, pre-loaded application code located in upper NVRAM will be run.
+* once the boot firmware is installed, special boot mode is not needed, the monitor is active and can load S19 records from the serial port. See the boot sequence section.
 ### SPI
 The HC11 SPI port is multiplexed to two devices on the board, a PCF2123 RTC, or a connector on which an SD memory card adapter can be placed. The device in use is selected in software by setting PA6.
 ## Debug Port
@@ -111,7 +111,7 @@ For example if SH=F0 and SL=B9, then the stack is pointing to $F0B9, and editing
 
 "G" - go. This will begin program execution with the contents of the registers shown with the "P" command.
 
-"X" - execute. This will begin program execution at a fixed location, currently $0000. It is a simpler version of the "G" command provided for convenience while testing.
+"J" - jump. This will begin program execution at the given location, currently $0000. It is a simpler version of the "G" command provided for convenience while testing.
 
 "L" - load. Begin accepting S19 records to load a user program. Note that the CPU is not fast enough to keep up with a 115200 baud stream during loading, so your terminal software must be configured with 1ms delays with each byte that is sent during an S19 upload.
 
