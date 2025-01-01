@@ -133,4 +133,4 @@ The hardware organization of the IC is as a BCD counter, so adjustments such as 
 ### Operation
 The clock has a flag that can detect whether power has been lost. So if the time is then set correctly the flag will be clear and will run until long term correction is needed (or DST adjustments). The offset value that is used to correct for crystal frequency offset will be stored in the upper byte of on chip EEPROM.
 ### Interface
-The firmware includes a separate set of core functions, and those will include routines to get and set the time and calendar date, change modes and so on. In future, they will be combined with the other SPI device handlers, notably SD storage. It's important to coordinate these because they share a SPI port.
+The firmware that will reside in VROMLO includes a separate set of core functions, and those will include routines to get and set the time and calendar date, change modes and so on. In future, they will be combined with the other SPI device handlers, notably SD storage. It's important to coordinate these because they share a SPI port.
