@@ -56,6 +56,7 @@ The 512 byte CPU internal EEPROM is too small to initiate a large download of fu
 Since the bare SD image has no file system on it, it is advantageous to combine both the second stage loader and the first large application code block in a single contiguous block on the SD. This is most easily done by making the second stage loader into an include file, the resulting assembly output can be a binary file that can be written directly to an SD card using a card maintenance utility such as Balena Etcher (there are many others). The strategy for the boot sequence is not fixed, but will usually follow these steps to reach a complete load of a large application from disk:
 1. first stage code in EEPROM runs, loads stage 2 code and runs it
 2. second stage code runs, loads the application code block immediately following it in the disk image, and runs it
+(Note - a good strategy would be to load stage 2 in VROMHI, this would allow the inclusion of the actual CPU vectors, and leave VROMLO and other RAM segments free for subsequent uses. It's also possible that the second stage might load the low level hardware drivers in VROMLO, from an additional block in the boot image)
 ### SPI
 The HC11 SPI port is multiplexed to two devices on the board, a PCF2123 RTC, or a connector on which an SD memory card adapter can be placed. The device in use is selected in software by setting PA6.
 ## Debug Port
