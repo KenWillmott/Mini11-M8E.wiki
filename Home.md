@@ -14,7 +14,8 @@ The main memory is made non-volatile using a DS1210 NVRAM controller IC. There i
 A useful feature for many users, is that it requires no ROM/EPROM/EEPROM's or their associated programming devices. The MBUG or JBUG PC resident debug applications can access the HC11 directly via a serial port, and install the necessary boot and monitor software, or any other software.
 
 ## Memory Map
-<img width="360" alt="memory-M8E" src="https://github.com/user-attachments/assets/f6918a52-3534-4db5-98ac-33aa297b4f0d" />
+![memory-M8E](https://github.com/user-attachments/assets/755eaa8d-906a-44d8-a473-6dd3b71291d3)
+
 ### Hardware
 
     0000-7FFF Bank 0 NVRAM
