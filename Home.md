@@ -101,7 +101,7 @@ The firmware really has two functions that are combined in one program now. In f
 * load code from serial
 * execute user programs
 ### Boot/Kernel
-The firmware takes control when power is applied or when the system is reset by hardware. When the machine starts, the boot code performs the following steps:
+The firmware takes full control only after stage 2 boot code is loaded. When the machine starts, the boot code performs the some following steps, and some are performed by the second stage:
 1. Relocate the MCU registers and internal memory to $F000
 2. Initialize the MCU hardware timer
 3. Enable the PA7 LED
