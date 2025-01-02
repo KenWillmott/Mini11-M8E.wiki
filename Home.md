@@ -85,7 +85,7 @@ The 40 pin external bus interface is mapped by this board, as a set of standard 
 
 The DMA and timing signals of the M8 bus are not connected, because they aren't supported by the HC11. Those are BREQ, BA, HALT, and MR.
 ## Firmware
-The KBUG monitor can be installed in RAM using MBUG or JBUG monitor software that uses the HC11 Special Boot Mode to access the memory or CPU. The current version is temporary, and only boots from RAM. It will be upgraded so that it will be loaded from a boot disk device, by a loader that boots from HC11 EEPROM.
+The KBUG monitor can be installed in RAM using MBUG or JBUG monitor software that uses the HC11 Special Boot Mode to access the memory or CPU. The first version only boots from RAM. It has been upgraded so that it is loaded from a boot disk device, by a loader that boots from HC11 EEPROM.
 ### Installation
 To install the monitor, follow the JBUG or MBUG instructions to connect to the board. On this PCB, that means the MODA and MODB jumpers are installed and J4 set opposite to NORM. Once connected, install the monitor by uploading the S19 file. Note the following detail. When the board boots, the upper 32k actually points to block 0 in the RAM because of the paging system. So the boot process sets page 0 ($0000-$7FFF) to block 1 of the extended RAM. This enables contiguous main memory while not disturbing the monitor and vectors in high memory.
 
