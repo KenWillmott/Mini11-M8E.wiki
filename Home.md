@@ -69,7 +69,7 @@ When set to "RAM", J2 passes serial input to the MCU. in the alternate position 
 
 Secondly, the source of SPI bus source is chosen by GPIO PA6, a "0" selects the on board SPI port on J3, and a "1" selects the RTC IC.
 
-The serial source is further chosen between the debug port, which is a FTDI, and the user port which is a CH340E module, with another jumper.
+The serial source is further chosen between the debug port, which is a FTDI, and the user port which is a CH340E module, with another jumper, J9.
 ### J8
 Set to "norm" for user serial port, alternate position to use debug port.
 ## M8 External Interface
