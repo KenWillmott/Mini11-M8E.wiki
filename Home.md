@@ -120,7 +120,7 @@ For example if SH=F0 and SL=B9, then the stack is pointing to $F0B9, and editing
 
 "G" - go. This will begin program execution with the contents of the registers shown with the "P" command.
 
-"J" - jump. This will begin program execution at the given location, currently $0000. It is a simpler version of the "G" command provided for convenience while testing.
+"J" - jump. This will begin program execution at the given location. It is a simpler version of the "G" command provided for convenience while testing.
 
 "L" - load. Begin accepting S19 records to load a user program. Note that the CPU is not fast enough to keep up with a 115200 baud stream during loading, so your terminal software must be configured with 1ms delays with each byte that is sent during an S19 upload.
 
