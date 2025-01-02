@@ -58,7 +58,7 @@ Since the bare SD image has no file system on it, it is advantageous to combine 
 1. first stage code in EEPROM runs, loads stage 2 code and runs it
 2. second stage code runs, loads the application code block immediately following it in the disk image, and runs it
 (Note - a good strategy would be to load stage 2 in VROMHI, this would allow the inclusion of the actual CPU vectors, and leave VROMLO and other RAM segments free for subsequent uses. It's also possible that the second stage might load the low level hardware drivers in VROMLO, from an additional block in the boot image)
-### SPI
+## SPI
 The HC11 SPI port is multiplexed to two devices on the board, a PCF2123 RTC, or a connector on which an SD memory card adapter can be placed. The device in use is selected in software by setting PA6.
 ## Debug Port
 The serial port connector is pinned and dimensioned to accept a common USB-serial adapter module based on the CH340E chip. This device can not achieve the arbitrary bit rates that are necessary for the HC11 debug mode to work. It is designed to be soldered to the board, so an alternate connector has been provided to plug in a compatible adapter, the FTDI FT232RL. Jumper J4 selects one of debug port, or on board USB adapter. Do not connect a USB cable to both ports at the same time, regardless of the jumper setting.
