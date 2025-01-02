@@ -109,7 +109,7 @@ The firmware takes full control only after stage 2 boot code is loaded. When the
 5. Initialize the UART
 6. Set up the indirect vector jump table
 ### Monitor Usage
-The KBUG monitor is very similar to MIKBUG in operation, it is derived from it. It resides in high memory, just below the CPU response vectors. After boot, it runs a memory test and displays the result. Then, it listens on the serial port and accepts commands from an input prompt. All the commands are a single letter. Due to the extreme simplicity of KBUG which is inherited from MIKBUG, the commands have some not so obvious features. The idea is to provide some way to do almost any utility task, with a minimum of commands and options. However this also makes the code very compact.
+The KBUG monitor is very similar to MIKBUG in operation, it is derived from it. It resides in high memory, just below the CPU response vectors. After boot, it runs a memory test and displays the result. Then, it listens on the serial port and accepts commands from an input prompt. All the commands are a single letter. Due to the extreme simplicity of KBUG which is inherited from MIKBUG, the commands have very basic error handling. Essentially, this means they will just exit on any discrepancy and go back to the prompt. The idea is to provide some way to do almost any utility task, with a minimum of commands and options. However this also makes the code very compact.
 ### Monitor Commands
 "M" - modify. After "M", enter a four digit hex address. The contents of that address will be displayed instantly in hex. If you press <return>, control goes back to the monitor. Else, you can enter a new value in hex and it will be written to that address.
 
