@@ -63,7 +63,8 @@ The HC11 SPI port is multiplexed to two devices on the board, a PCF2123 RTC, or 
 ## Debug Port
 The serial port connector is pinned and dimensioned to accept a common USB-serial adapter module based on the CH340E chip. This device can not achieve the arbitrary bit rates that are necessary for the HC11 debug mode to work. It is designed to be soldered to the board, so an alternate connector has been provided to plug in a compatible adapter, the FTDI FT232RL. Jumper J4 selects one of debug port, or on board USB adapter. Do not connect a USB cable to both ports at the same time, regardless of the jumper setting.
 ## Source Selection Circuit
-The serial loop back that starts an HC11 EEPROM boot, must be restored to a normal serial pass through after start up. Also, the SD interface and the RTC IC both share an MCU SPI port. So, it is required to switch two digital signals. This is done with a 74HCT153. The operation of the circuit is controlled by two GPIO signals and a jumper:
+The serial loop back that starts an HC11 EEPROM boot, must be restored to a normal serial pass through after start up. Also, the SD interface and the RTC IC both share an MCU SPI port. So, it is required to switch two digital signals. This is done with a 74HCT153. The operation of the circuit is controlled by two GPIO signals and a jumper J2.
+## Jumpers
 ### J2
 When set to "RAM", J2 passes serial input to the MCU. in the alternate position "EPR", it forces an EEPROM boot by echoing the <break> character that the MCU sends at boot time. In the EPR position, the serial source can be restored to normal (external) by writing a "1" to GPIO PA5.
 
@@ -72,6 +73,12 @@ Secondly, the source of SPI bus source is chosen by GPIO PA6, a "0" selects the 
 The serial source is further chosen between the debug port, which is a FTDI, and the user port which is a CH340E module, with another jumper, J9.
 ### J8
 Set to "norm" for user serial port, alternate position to use debug port.
+### JP3
+Attach a jumper for normal operation. Remove and attach a secondary backup battery if desired.
+### J6
+Jumper across B1 and BIN to use the on board battery. Else, attach an external 3.0V battery to BIN and GND.
+### ModA/ModB
+Both jumpers installed for EEPROM boot and debug access, none installed for boot from NVRAM.
 ## M8 External Interface
 The 40 pin external bus interface is mapped by this board, as a set of standard and a set of equivalent signals. This board is an M8 bus controller. The interfaces form a matrix, which assigns individualistic signals from each different processor, to a single bus protocol. The highest and most complete bus model is the 6809, the bus is basically designed around it. But many signals can be omitted or repurposed, So in this case, the HC11 can not use the signals for the exact same purpose, it has some differences:
 * Addresses and Data 16/8
