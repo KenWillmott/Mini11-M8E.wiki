@@ -68,10 +68,8 @@ The serial loop back that starts an HC11 EEPROM boot, must be restored to a norm
 ### J2
 When set to "RAM", J2 passes serial input to the MCU. in the alternate position "EPR", it forces an EEPROM boot by echoing the <break> character that the MCU sends at boot time. In the EPR position, the serial source can be restored to normal (external) by writing a "1" to GPIO PA5.
 Secondly, the source of SPI bus source is chosen by GPIO PA6, a "0" selects the on board SPI port on J3, and a "1" selects the RTC IC.
-### J9
-The serial source is chosen between the debug port, which is a FTDI, and the user port which is a CH340E module, with this jumper.
 ### J8
-Set to "norm" for user serial port, alternate position to use debug port.
+Set to "norm" for user serial port which is a CH340E module, alternate position to use debug port, which is usually an FTDI.
 ### JP3
 Attach a jumper for normal operation. Remove and attach a secondary backup battery if desired.
 ### J6
